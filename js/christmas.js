@@ -12,7 +12,7 @@
   try {
     if (!document.querySelector('link[data-xmas]')) {
       var l = document.createElement("link");
-      l.rel = "stylesheet"; l.href = "/css/christmas.css?v=5"; l.setAttribute("data-xmas", "1");
+      l.rel = "stylesheet"; l.href = "/css/christmas.css?v=6"; l.setAttribute("data-xmas", "1");
       document.head.appendChild(l);
     }
   } catch (e) {}
@@ -60,6 +60,19 @@
           lights.appendChild(bulb);
         }
         body.appendChild(lights);
+      }
+
+      /* ---------- Christmas section dividers (page breaks) ---------- */
+      if (!document.querySelector(".xmas-divider")) {
+        var STARMK = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="xdg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBEFC9"/><stop offset="1" stop-color="#C9A24D"/></linearGradient></defs><path d="M12 1 L13.4 10.6 L12 12 L10.6 10.6 Z M23 12 L13.4 13.4 L12 12 Z M23 12 L13.4 10.6 L12 12 Z M12 23 L13.4 13.4 L12 12 Z M12 23 L10.6 13.4 L12 12 Z M1 12 L10.6 10.6 L12 12 Z M1 12 L10.6 13.4 L12 12 Z M12 1 L10.6 10.6 L12 12 Z" fill="url(#xdg)"/></svg>';
+        var blocks = Array.prototype.slice.call(document.querySelectorAll("body > section, body > footer"));
+        for (var bi = 1; bi < blocks.length; bi++) {
+          var el = blocks[bi], prev = el.previousElementSibling;
+          if (prev && prev.classList && prev.classList.contains("xmas-divider")) continue;
+          var dv = document.createElement("div"); dv.className = "xmas-divider"; dv.setAttribute("aria-hidden", "true");
+          dv.innerHTML = '<span class="ln"></span>' + STARMK + '<span class="ln"></span>';
+          el.parentNode.insertBefore(dv, el);
+        }
       }
 
       /* ---------- announcement / greeting ---------- */
