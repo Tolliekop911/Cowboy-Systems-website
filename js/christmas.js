@@ -12,7 +12,7 @@
   try {
     if (!document.querySelector('link[data-xmas]')) {
       var l = document.createElement("link");
-      l.rel = "stylesheet"; l.href = "/css/christmas.css?v=4"; l.setAttribute("data-xmas", "1");
+      l.rel = "stylesheet"; l.href = "/css/christmas.css?v=5"; l.setAttribute("data-xmas", "1");
       document.head.appendChild(l);
     }
   } catch (e) {}
@@ -30,6 +30,20 @@
 
     function start() {
       var body = document.body; if (!body) return;
+
+      /* ---------- Christmas loading splash (once per session, brief, non-blocking) ---------- */
+      (function () {
+        var seen; try { seen = sessionStorage.getItem("xm_splash") === "1"; } catch (e) {}
+        if (seen || document.querySelector(".xm-splash")) return;
+        try { sessionStorage.setItem("xm_splash", "1"); } catch (e) {}
+        var sp = document.createElement("div"); sp.className = "xm-splash";
+        sp.innerHTML = '<svg class="s" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="xsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBEFC9"/><stop offset="1" stop-color="#C9A24D"/></linearGradient></defs><g stroke="url(#xsg)" stroke-width="1" opacity=".55"><path d="M32 4 V60 M4 32 H60 M12 12 L52 52 M52 12 L12 52"/></g><path d="M32 7 L36 28 L32 32 Z M32 7 L28 28 L32 32 Z M57 32 L36 28 L32 32 Z M57 32 L36 36 L32 32 Z M32 57 L36 36 L32 32 Z M32 57 L28 36 L32 32 Z M7 32 L28 28 L32 32 Z M7 32 L28 36 L32 32 Z" fill="url(#xsg)"/></svg><div class="t">Cowboy <em>Systems</em></div>';
+        body.appendChild(sp);
+        var done = false, go = function () { if (done) return; done = true; sp.classList.add("out"); setTimeout(function () { sp.remove(); }, 650); };
+        setTimeout(go, reduce ? 450 : 1100);
+        window.addEventListener("load", function () { setTimeout(go, 300); });
+        sp.addEventListener("click", go);
+      })();
 
       /* ---------- top string lights ---------- */
       if (!document.querySelector(".xm-lights")) {
@@ -88,6 +102,27 @@
         star.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); reveal(); } });
       }
 
+      /* ---------- footer garland + traditional decorations (every page) ---------- */
+      var gfoot = document.querySelector("footer");
+      if (gfoot && !gfoot.querySelector(".xmas-garland")) {
+        var lightsSVG = "";
+        for (var gi = 0; gi < 22; gi++) { var gx = 20 + gi * 53; var gy = 12 + (gi % 2 === 0 ? 10 : 22); lightsSVG += '<circle cx="' + gx + '" cy="' + gy + '" r="2.4" fill="' + (["#E9CE8E", "#c45b4e", "#F7EFDD", "#9ec9b0"][gi % 4]) + '"/>'; }
+        var rope = '<svg class="rope" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">' +
+          '<path d="M0 8 Q150 50 300 12 T600 12 T900 12 T1200 12" fill="none" stroke="#0e3b2e" stroke-width="15" stroke-linecap="round"/>' +
+          '<path d="M0 8 Q150 50 300 12 T600 12 T900 12 T1200 12" fill="none" stroke="#1f7d5c" stroke-width="7" stroke-linecap="round" opacity=".45"/>' +
+          lightsSVG + '</svg>';
+        var WREATH = '<svg width="40" height="50" viewBox="0 0 40 50" aria-hidden="true"><path d="M20 0 V10" stroke="#8a6b34" stroke-width="1.5"/><circle cx="20" cy="26" r="13" fill="none" stroke="#0e3b2e" stroke-width="7"/><circle cx="20" cy="26" r="13" fill="none" stroke="#1f7d5c" stroke-width="3" opacity=".6"/><g fill="#c45b4e"><circle cx="20" cy="13" r="2"/><circle cx="31" cy="24" r="2"/><circle cx="12" cy="31" r="2"/><circle cx="28" cy="33" r="2"/></g><path d="M16 38 L20 42 L24 38 L23 46 L17 46 Z" fill="#9e2b2b"/></svg>';
+        var CANDY = '<svg width="22" height="50" viewBox="0 0 22 50" aria-hidden="true"><path d="M8 48 V20 Q8 8 15 8 Q21 8 21 15" fill="none" stroke="#b23a2e" stroke-width="6" stroke-linecap="round"/><path d="M8 48 V20 Q8 8 15 8 Q21 8 21 15" fill="none" stroke="#F7EFDD" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 5"/></svg>';
+        var STOCKING = '<svg width="30" height="50" viewBox="0 0 30 50" aria-hidden="true"><path d="M20 0 V6" stroke="#8a6b34" stroke-width="1.5"/><path d="M10 10 H24 V26 Q24 36 14 38 L8 40 Q2 42 4 34 L8 26 V10 Z" fill="#b23a2e"/><rect x="9" y="8" width="16" height="7" rx="2" fill="#F7EFDD"/></svg>';
+        var BELL = '<svg width="28" height="48" viewBox="0 0 28 48" aria-hidden="true"><path d="M14 2 V8" stroke="#8a6b34" stroke-width="1.5"/><path d="M14 8 Q6 8 6 26 Q6 32 3 34 H25 Q22 32 22 26 Q22 8 14 8 Z" fill="#E9CE8E"/><circle cx="14" cy="38" r="3" fill="#C9A24D"/></svg>';
+        var BAUBLE = function (c) { return '<svg width="22" height="46" viewBox="0 0 22 46" aria-hidden="true"><path d="M11 0 V10" stroke="#8a6b34" stroke-width="1.5"/><rect x="8" y="9" width="6" height="4" fill="#C9A24D"/><circle cx="11" cy="26" r="10" fill="' + c + '"/><circle cx="7" cy="22" r="2.4" fill="#fff" opacity=".5"/></svg>'; };
+        var items = [[8, WREATH], [21, BAUBLE("#c45b4e")], [37, CANDY], [50, BELL], [63, STOCKING], [76, BAUBLE("#E9CE8E")], [90, CANDY]];
+        var ghtml = rope + items.map(function (it) { return '<span class="orn" style="left:' + it[0] + '%">' + it[1] + '</span>'; }).join("");
+        var gl = document.createElement("div"); gl.className = "xmas-garland"; gl.setAttribute("aria-hidden", "true"); gl.innerHTML = ghtml;
+        gfoot.insertBefore(gl, gfoot.firstChild);
+        gfoot.style.paddingTop = "118px";
+      }
+
       /* ---------- Christmas favicon ---------- */
       try {
         var ic = document.querySelector('link[rel~="icon"]');
@@ -109,16 +144,21 @@
             '</g>';
         };
         var SLEIGH = '<svg viewBox="0 0 360 120" width="300" height="100" aria-hidden="true">' +
-          '<g stroke="#C9A24D" stroke-width="1" opacity=".5"><path d="M196 44 L150 40 M196 50 L96 46 M196 50 L46 44" fill="none"/></g>' +
+          '<g stroke="#C9A24D" stroke-width="1" opacity=".45"><path d="M216 56 L150 40 M216 58 L96 46 M216 58 L46 44" fill="none"/></g>' +
           deer(10, true) + deer(78, false) + deer(140, false) +
-          '<g transform="translate(196,20)">' +
-          '<path d="M6 60 Q0 36 22 34 L92 34 Q104 34 104 46 Q104 58 92 62 L22 70 Q8 72 6 60 Z" fill="#17120f"/>' +
-          '<path d="M100 38 Q120 34 120 52" stroke="#17120f" stroke-width="8" fill="none" stroke-linecap="round"/>' +
-          '<path d="M2 70 Q0 80 14 80 L96 80 Q112 80 108 66" stroke="#C9A24D" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/>' +
-          '<circle cx="44" cy="24" r="12" fill="#b23a2e"/><circle cx="44" cy="10" r="6" fill="#b23a2e"/>' +
-          '<path d="M38 10 L50 10 L54 2 L34 2 Z" fill="#b23a2e"/><circle cx="54" cy="2" r="3" fill="#F7EFDD"/>' +
-          '<ellipse cx="44" cy="30" rx="6" ry="3" fill="#F7EFDD"/>' +
-          '<path d="M70 34 Q86 20 92 36 Q94 46 78 46 Z" fill="#241a12"/>' +
+          '<g transform="translate(190,12)">' +
+          '<path d="M8 58 Q2 32 26 32 Q38 32 38 48 L38 62 Z" fill="#20160f"/>' +
+          '<path d="M26 62 Q24 48 40 48 L92 48 Q104 48 104 60 Q104 72 90 74 L40 78 Q26 78 26 62 Z" fill="#15110e"/>' +
+          '<path d="M98 56 Q120 54 116 34 Q113 24 103 28 Q112 40 96 48" fill="none" stroke="#15110e" stroke-width="7" stroke-linecap="round"/>' +
+          '<path d="M20 80 Q14 92 30 92 L102 92 Q120 92 114 74" fill="none" stroke="#C9A24D" stroke-width="2.6" stroke-linecap="round" opacity=".85"/>' +
+          '<path d="M44 56 Q42 38 60 38 Q78 38 76 56 Q76 60 70 60 L50 60 Q44 60 44 56 Z" fill="#b23a2e"/>' +
+          '<path d="M46 54 L74 54" stroke="#1a1a1a" stroke-width="3"/>' +
+          '<circle cx="62" cy="30" r="8" fill="#eccba6"/>' +
+          '<path d="M55 30 Q62 46 69 30 Q66 38 62 38 Q58 38 55 30 Z" fill="#F7EFDD"/>' +
+          '<path d="M54 26 Q60 14 76 16 Q70 24 72 30 Z" fill="#9e2b2b"/>' +
+          '<path d="M53 27 L71 29" stroke="#F7EFDD" stroke-width="3.4" stroke-linecap="round"/>' +
+          '<circle cx="77" cy="15" r="3.6" fill="#F7EFDD"/>' +
+          '<path d="M46 50 Q34 48 26 44" stroke="#b23a2e" stroke-width="4" fill="none" stroke-linecap="round"/>' +
           '</g>' +
           '<g fill="#E9CE8E" opacity=".9"><circle cx="150" cy="96" r="1.4"/><circle cx="120" cy="104" r="1.1"/><circle cx="90" cy="110" r="1.2"/><circle cx="60" cy="104" r="1"/></g>' +
           '</svg>';

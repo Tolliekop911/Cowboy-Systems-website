@@ -135,8 +135,26 @@
 .xm-gift.opened svg{transform:scale(.92);opacity:.55}
 .xm-gift-msg{display:block;margin-top:6px;font-style:italic;font-size:12.5px;color:#E9CE8E;max-width:188px}
 
+/* ---- loading splash (once per session, brief) ---- */
+.xm-splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  background:radial-gradient(900px 500px at 50% 42%,rgba(21,102,74,.5),transparent 70%),linear-gradient(180deg,#071a16,#050f16);
+  transition:opacity .6s ease}
+.xm-splash.out{opacity:0;pointer-events:none}
+.xm-splash .s{width:88px;height:88px;filter:drop-shadow(0 0 14px rgba(233,206,142,.6));animation:xm-spin 16s linear infinite,xm-pulse 1.8s ease-in-out infinite}
+.xm-splash .t{font-family:'Clash Display',sans-serif;font-weight:600;font-size:21px;color:#fff;letter-spacing:.2px}
+.xm-splash .t em{font-style:normal;color:#E9CE8E}
+@keyframes xm-spin{to{transform:rotate(360deg)}}
+@keyframes xm-pulse{0%,100%{filter:drop-shadow(0 0 10px rgba(233,206,142,.45))}50%{filter:drop-shadow(0 0 24px rgba(233,206,142,.9))}}
+
+/* ---- footer garland (every page) ---- */
+.xmas-garland{position:absolute;top:0;left:0;right:0;height:80px;z-index:3;pointer-events:none}
+.xmas-garland .rope{position:absolute;top:0;left:0;width:100%;height:50px;display:block}
+.xmas-garland .orn{position:absolute;top:24px;transform:translateX(-50%);line-height:0;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
+@media(max-width:600px){.xmas-garland .orn svg{transform:scale(.78)}}
+
 @media(prefers-reduced-motion:reduce){
   .xm-lights i{animation:none}
   .xm-sleigh{animation:none;display:none}
   .xm-tree.lit .orn{animation:none}
+  .xm-splash .s{animation:none}
 }
