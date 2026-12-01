@@ -1,0 +1,103 @@
+/* ============================================================
+   COWBOY SYSTEMS — CHRISTMAS CAMPAIGN  ("The Season of Hope")
+   Seasonal layer loaded on every page. Additive only — it never
+   changes copy, links or layout. Remove by deleting the
+   christmas.css <link> + christmas.js <script> includes.
+   Foundation stays the brand teal; adds evergreen, champagne
+   gold, warm white and a restrained Christmas red. No purple.
+   ============================================================ */
+:root{
+  --x-green:#0e3b2e; --x-green-2:#15664a; --x-green-3:#1f7d5c;
+  --x-gold:#C9A24D;  --x-gold-lt:#E9CE8E; --x-gold-dp:#9c7a34;
+  --x-red:#9e2b2b;   --x-warm:#F7EFDD;    --x-night:#07131a;
+}
+
+/* ---- string lights across the very top (built by christmas.js) ---- */
+.xm-lights{position:fixed;top:0;left:0;right:0;height:30px;z-index:35;pointer-events:none;overflow:hidden}
+.xm-lights .wire{position:absolute;top:7px;left:-2%;width:104%;height:14px;
+  border-bottom:2px solid rgba(60,45,20,.45);border-radius:0 0 50% 50%/0 0 14px 14px}
+.xm-lights i{position:absolute;top:13px;width:9px;height:12px;border-radius:50% 50% 55% 55%/45% 45% 60% 60%;
+  box-shadow:0 0 8px 2px currentColor;color:var(--x-gold-lt);background:currentColor;opacity:.92;
+  animation:xm-tw 3.2s ease-in-out infinite}
+.xm-lights i::before{content:"";position:absolute;top:-4px;left:50%;transform:translateX(-50%);
+  width:5px;height:4px;background:#5a4a28;border-radius:2px 2px 0 0}
+@keyframes xm-tw{0%,100%{opacity:.5;filter:brightness(.85)}50%{opacity:1;filter:brightness(1.25)}}
+@media(max-width:600px){.xm-lights{height:22px}.xm-lights i{top:10px;width:7px;height:9px}}
+
+/* ---- snow ---- */
+.xm-snow{position:fixed;top:-12px;pointer-events:none;z-index:70;border-radius:50%;background:#fff;will-change:transform}
+.xm-glyph{position:fixed;top:-20px;pointer-events:none;z-index:70;color:#fff;line-height:1;will-change:transform;text-shadow:0 1px 4px rgba(120,160,200,.5)}
+
+/* ---- announcement / greeting pill ---- */
+.xm-greet{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:12px;
+  padding:12px 16px 12px 20px;border-radius:100px;color:#fff;font-family:'Satoshi',system-ui,sans-serif;font-weight:600;font-size:14.5px;letter-spacing:.2px;
+  background:linear-gradient(100deg,#0b3d2e,#15664a 52%,#1f7d5c);
+  box-shadow:0 14px 34px -12px rgba(8,40,28,.6),inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(201,162,77,.35);
+  opacity:0;transition:opacity .5s;max-width:calc(100vw - 32px)}
+.xm-greet.in{opacity:1}
+.xm-greet b{font-weight:800;color:#f3e3bd}
+.xm-greet .x{cursor:pointer;margin-left:4px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.18);color:#fff;font-size:15px;line-height:1;flex:none}
+.xm-greet .x:hover{background:rgba(255,255,255,.34)}
+@media(max-width:600px){.xm-greet{font-size:13px;bottom:14px;padding:10px 12px 10px 16px}}
+
+/* ---- a little festive warmth on the primary CTAs (hover only) ---- */
+.btn.mag,.nav-cta.mag,.fcta,.btn-accent{transition:box-shadow .35s ease, transform .2s ease}
+.btn.mag:hover,.nav-cta.mag:hover,.fcta:hover{
+  box-shadow:0 0 0 1px rgba(201,162,77,.55),0 10px 34px -8px rgba(201,162,77,.5)}
+
+/* ============================================================
+   CENTERPIECE — "The Season of Hope"  (homepage, before the demo CTA)
+   ============================================================ */
+.xmas-hope{position:relative;overflow:hidden;padding:clamp(72px,9vw,128px) 5vw;
+  background:
+    radial-gradient(1200px 520px at 50% -10%, rgba(21,102,74,.55), transparent 70%),
+    radial-gradient(900px 600px at 80% 120%, rgba(14,59,46,.6), transparent 72%),
+    linear-gradient(180deg,#071a16 0%,#06141b 55%,#050f16 100%)}
+.xmas-hope::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.9;
+  background-image:
+    radial-gradient(1.4px 1.4px at 12% 22%, rgba(255,255,255,.9), transparent),
+    radial-gradient(1.2px 1.2px at 28% 64%, rgba(255,255,255,.65), transparent),
+    radial-gradient(1.6px 1.6px at 46% 16%, rgba(255,255,255,.85), transparent),
+    radial-gradient(1.2px 1.2px at 63% 48%, rgba(233,206,142,.8), transparent),
+    radial-gradient(1.3px 1.3px at 78% 28%, rgba(255,255,255,.8), transparent),
+    radial-gradient(1.5px 1.5px at 88% 60%, rgba(255,255,255,.7), transparent),
+    radial-gradient(1.2px 1.2px at 36% 84%, rgba(255,255,255,.55), transparent),
+    radial-gradient(1.3px 1.3px at 70% 80%, rgba(233,206,142,.6), transparent);}
+.xmas-hope-in{position:relative;max-width:1120px;margin:0 auto;text-align:center;color:var(--x-warm)}
+.xmas-kick{font-family:'Satoshi',system-ui,sans-serif;font-weight:800;letter-spacing:.28em;text-transform:uppercase;
+  font-size:12px;color:var(--x-gold-lt);margin:0 0 10px}
+.xmas-kick .sep{opacity:.5;margin:0 8px}
+.xmas-hope h2{font-family:'Clash Display',sans-serif;font-weight:600;letter-spacing:-1px;line-height:1.04;
+  font-size:clamp(30px,5vw,56px);color:#fff;margin:0 auto 6px;max-width:16ch}
+.xmas-hope h2 em{font-style:italic;color:var(--x-gold-lt)}
+.xmas-sub{max-width:60ch;margin:14px auto 0;color:rgba(247,239,221,.72);font-size:clamp(15px,1.5vw,18px);line-height:1.7}
+.xmas-duo{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:clamp(40px,6vw,72px) 0 0}
+@media(max-width:820px){.xmas-duo{grid-template-columns:1fr;gap:22px}}
+.xmas-card{margin:0;position:relative;border-radius:22px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+  border:1px solid rgba(201,162,77,.28);
+  box-shadow:0 30px 80px -40px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.08)}
+.xmas-card .art{display:block;width:100%;height:auto;background:#050f15}
+.xmas-card figcaption{padding:26px clamp(20px,3vw,34px) 32px}
+.xmas-card h3{font-family:'Clash Display',sans-serif;font-weight:600;font-size:clamp(19px,2.2vw,25px);color:#fff;margin:0 0 12px;letter-spacing:-.3px}
+.xmas-card blockquote{margin:0;font-family:'Satoshi',system-ui,sans-serif;font-style:italic;font-size:clamp(15px,1.6vw,18px);
+  line-height:1.72;color:var(--x-warm)}
+.xmas-card blockquote cite{display:block;margin-top:12px;font-style:normal;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;font-size:11.5px;color:var(--x-gold)}
+.xmas-close{margin:clamp(40px,6vw,66px) auto 0;max-width:52ch;font-family:'Clash Display',sans-serif;font-weight:500;
+  font-size:clamp(18px,2.3vw,27px);line-height:1.45;letter-spacing:-.4px;color:var(--x-gold-lt)}
+.xmas-close b{color:#fff;font-weight:600}
+.xmas-rule{width:46px;height:3px;border-radius:3px;background:var(--x-gold);margin:26px auto 0;
+  box-shadow:0 0 16px 1px rgba(201,162,77,.6)}
+
+/* ---- Christmas footer closing strip (all pages, built by christmas.js) ---- */
+.xmas-foot{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:30px 5vw 6px;
+  display:flex;align-items:center;justify-content:center;gap:16px;text-align:center;flex-wrap:wrap}
+.xmas-foot .star{color:var(--x-gold-lt);font-size:15px;filter:drop-shadow(0 0 6px rgba(233,206,142,.6))}
+.xmas-foot p{margin:0;font-family:'Satoshi',system-ui,sans-serif;font-size:14px;line-height:1.6;color:rgba(233,206,142,.82)}
+.xmas-foot p b{color:#fff;font-weight:700}
+
+@media(prefers-reduced-motion:reduce){
+  .xm-lights i{animation:none}
+}
