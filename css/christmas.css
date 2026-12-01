@@ -98,6 +98,45 @@
 .xmas-foot p{margin:0;font-family:'Satoshi',system-ui,sans-serif;font-size:14px;line-height:1.6;color:rgba(233,206,142,.82)}
 .xmas-foot p b{color:#fff;font-weight:700}
 
+/* ---- flying Santa sleigh (homepage) ---- */
+.xm-sleigh{position:fixed;top:13vh;left:0;z-index:64;pointer-events:none;opacity:0;
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));animation:xm-sleigh 46s linear infinite}
+@keyframes xm-sleigh{
+  0%{transform:translate(-36vw,0) scale(.92);opacity:0}
+  3%{opacity:.95}
+  34%{transform:translate(128vw,-5vh) scale(.92);opacity:.95}
+  35%,100%{transform:translate(128vw,-5vh);opacity:0}}
+@media(max-width:600px){.xm-sleigh svg{width:210px;height:auto}.xm-sleigh{top:10vh}}
+
+/* ---- interactive tree · gift · countdown ---- */
+.xm-treebtn{position:fixed;left:18px;bottom:18px;z-index:88;width:46px;height:46px;border-radius:50%;
+  border:1px solid rgba(201,162,77,.5);background:linear-gradient(160deg,#0b3d2e,#15664a);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px -10px rgba(0,0,0,.6);transition:transform .2s}
+.xm-treebtn:hover{transform:translateY(-2px) scale(1.06)}
+@media(max-width:600px){.xm-treebtn{left:12px;bottom:12px;width:42px;height:42px}}
+.xm-tree-panel{position:fixed;left:18px;bottom:74px;z-index:89;width:230px;padding:14px 16px 18px;border-radius:18px;
+  background:linear-gradient(180deg,#0a2420,#061319);border:1px solid rgba(201,162,77,.3);
+  box-shadow:0 24px 60px -24px rgba(0,0,0,.8);text-align:center;color:#F7EFDD;opacity:0;transform:translateY(10px);
+  transition:opacity .3s,transform .3s}
+.xm-tree-panel.in{opacity:1;transform:none}
+.xm-tree-panel[hidden]{display:none}
+.xm-tree-x{position:absolute;top:8px;right:10px;background:none;border:0;color:rgba(247,239,221,.6);font-size:18px;cursor:pointer;line-height:1}
+.xm-tree-x:hover{color:#fff}
+.xm-tree{width:150px;height:190px;margin:2px auto 0;cursor:pointer}
+.xm-tree .tglow{transition:opacity .4s}
+.xm-tree .orn{transition:filter .3s}
+.xm-tree.lit .tglow{opacity:.14}
+.xm-tree.lit .orn{filter:drop-shadow(0 0 4px rgba(233,206,142,.95));animation:xm-tw 1.6s ease-in-out infinite}
+.xm-tree-tip{font-size:11.5px;color:rgba(247,239,221,.55);margin:4px 0 0}
+.xm-countdown{font-family:'Clash Display',sans-serif;font-weight:600;font-size:15px;color:#E9CE8E;margin:10px 0 12px;letter-spacing:.2px}
+.xm-gift{display:inline-flex;flex-direction:column;align-items:center;cursor:pointer;outline:none}
+.xm-gift svg{transition:transform .2s}
+.xm-gift:hover svg{transform:translateY(-2px) scale(1.06)}
+.xm-gift.opened svg{transform:scale(.92);opacity:.55}
+.xm-gift-msg{display:block;margin-top:6px;font-style:italic;font-size:12.5px;color:#E9CE8E;max-width:188px}
+
 @media(prefers-reduced-motion:reduce){
   .xm-lights i{animation:none}
+  .xm-sleigh{animation:none;display:none}
+  .xm-tree.lit .orn{animation:none}
 }
