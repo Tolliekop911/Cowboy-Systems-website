@@ -311,3 +311,7 @@ html{cursor:auto}
 a,button,[role="button"],.btn,summary,label,select,input[type="submit"],input[type="button"]{cursor:pointer}
 input[type="text"],input[type="email"],input[type="tel"],input[type="password"],input[type="search"],input[type="number"],input[type="url"],textarea{cursor:text}
 @media(hover:none),(pointer:coarse){html,a,button,[role="button"],.btn,summary,label,select{cursor:auto}}
+
+/* Display type is set tight (negative tracking), which collapses the word space in
+   Clash Display so words run together. Restore a readable gap. */
+h1,h2,h3,h4,.aname,[class*="title"]{word-spacing:.14em}

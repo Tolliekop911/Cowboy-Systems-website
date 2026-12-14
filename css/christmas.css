@@ -39,7 +39,7 @@
 .xm-greet .x{cursor:pointer;margin-left:4px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;
   background:rgba(255,255,255,.18);color:#fff;font-size:15px;line-height:1;flex:none}
 .xm-greet .x:hover{background:rgba(255,255,255,.34)}
-@media(max-width:600px){.xm-greet{font-size:13px;bottom:14px;padding:10px 12px 10px 16px}}
+@media(max-width:600px){.xm-greet{font-size:12.5px;bottom:12px;gap:8px;padding:9px 10px 9px 14px;border-radius:16px;line-height:1.35;max-width:calc(100vw - 24px)}}
 
 /* ---- a little festive warmth on the primary CTAs (hover only) ---- */
 .btn.mag,.nav-cta.mag,.fcta,.btn-accent{transition:box-shadow .35s ease, transform .2s ease}
@@ -106,7 +106,7 @@
   3%{opacity:.95}
   34%{transform:translate(128vw,-5vh) scale(.92);opacity:.95}
   35%,100%{transform:translate(128vw,-5vh);opacity:0}}
-@media(max-width:600px){.xm-sleigh svg{width:210px;height:auto}.xm-sleigh{top:10vh}}
+@media(max-width:600px){.xm-sleigh{display:none}}
 
 /* ---- interactive tree · gift · countdown ---- */
 .xm-treebtn{position:fixed;left:18px;bottom:18px;z-index:88;width:46px;height:46px;border-radius:50%;

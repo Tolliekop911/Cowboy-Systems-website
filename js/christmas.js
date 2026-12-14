@@ -12,7 +12,7 @@
   try {
     if (!document.querySelector('link[data-xmas]')) {
       var l = document.createElement("link");
-      l.rel = "stylesheet"; l.href = "/css/christmas.css?v=6"; l.setAttribute("data-xmas", "1");
+      l.rel = "stylesheet"; l.href = "/css/christmas.css?v=7"; l.setAttribute("data-xmas", "1");
       document.head.appendChild(l);
     }
   } catch (e) {}
@@ -77,8 +77,9 @@
 
       /* ---------- announcement / greeting ---------- */
       var dismissed = false;
-      try { dismissed = localStorage.getItem("xm_greet_closed") === "1"; } catch (e) {}
+      try { dismissed = localStorage.getItem("xm_greet_closed") === "1" || sessionStorage.getItem("xm_greet_seen") === "1"; } catch (e) {}
       if (!dismissed && !document.querySelector(".xm-greet")) {
+        try { sessionStorage.setItem("xm_greet_seen", "1"); } catch (e) {}
         var g = document.createElement("div");
         g.className = "xm-greet";
         g.innerHTML = '<span aria-hidden="true" style="font-size:17px">🎄</span>' +
@@ -86,6 +87,8 @@
           '<span class="x" role="button" aria-label="Dismiss">&times;</span>';
         body.appendChild(g);
         setTimeout(function () { g.classList.add("in"); }, 700);
+        // Seasonal hello, not furniture: it clears itself so it never sits on a button.
+        setTimeout(function () { g.classList.remove("in"); setTimeout(function () { g.remove(); }, 500); }, 8000);
         g.querySelector(".x").addEventListener("click", function () {
           g.classList.remove("in");
           try { localStorage.setItem("xm_greet_closed", "1"); } catch (e) {}
