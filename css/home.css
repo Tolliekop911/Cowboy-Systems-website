@@ -17,7 +17,7 @@ ul{list-style:none}
 ::selection{background:var(--purple);color:#fff}
 :focus-visible{outline:2px solid var(--purple);outline-offset:3px}
 
-.grain{position:fixed;inset:0;z-index:9998;pointer-events:none;opacity:.035;mix-blend-mode:multiply}
+.grain{display:none} /* full-screen blended noise filter: ~invisible at 3.5% but repainted every scroll frame */
 .wrap{max-width:1280px;margin:0 auto;padding:0 5vw}
 
 /* ── NAV ── */
@@ -98,10 +98,7 @@ ul{list-style:none}
 .sec-note{font-size:clamp(16px,1.25vw,18px);color:var(--ink-soft);max-width:42ch;line-height:1.62;
   text-wrap:balance}
 .sec-note b,.pn-sub b{color:var(--ink);font-weight:600}
-.shine{font-style:normal;font-weight:600;
-  background:linear-gradient(96deg,currentColor 4%,#1F6F73 38%,#C4A574 62%,currentColor 96%);
-  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
-  animation:shine 7s ease-in-out infinite}
+.shine{font-style:normal;font-weight:600;color:var(--purple-2)} /* was an animated gradient that faded out on dark footage and repainted every frame */
 @keyframes shine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 @media(prefers-reduced-motion:reduce){.shine{animation:none}}
 
@@ -446,7 +443,7 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;back
   padding:0;border-radius:0;background:transparent;gap:22px;
   -webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border:0}
 .nav.solid{padding:0;background:transparent}
-.nav .brand,.navbar-group{background:rgba(251,250,255,.82);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);border-radius:100px;box-shadow:0 1px 0 rgba(14,26,43,.06),0 10px 30px -18px rgba(14,26,43,.35);transition:background .3s}
+.nav .brand,.navbar-group{background:rgba(251,250,255,.94);border-radius:100px;box-shadow:0 1px 0 rgba(14,26,43,.06),0 10px 30px -18px rgba(14,26,43,.35);transition:background .3s}
 .nav.solid .brand,.nav.solid .navbar-group{background:rgba(251,250,255,.95)}
 .brand{padding:12px 24px;flex:none}
 .navbar-group{display:flex;align-items:center;gap:26px;padding:10px 10px 10px 26px;flex:1;justify-content:space-between}
@@ -1509,3 +1506,8 @@ body.nav-up .stack-tabs{top:14px}
 /* Display type is set tight (negative tracking), which collapses the word space in
    Clash Display so words run together ("BrandedPatient&Provider"). Restore a readable gap. */
 h1,h2,h3,h4,.aname,[class*="title"],.sp-lead{word-spacing:.14em}
+
+/* Pause decorative CSS animations in sections that are off screen (home.js toggles .is-off) */
+.is-off *,.is-off *::before,.is-off *::after{animation-play-state:paused!important}
+/* Hero sub-copy sits on photography: darker for legibility */
+.hero-c .hero-sub{color:#2c3a4b;font-weight:500}

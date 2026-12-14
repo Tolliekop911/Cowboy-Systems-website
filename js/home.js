@@ -14,7 +14,7 @@ const navScroll=()=>{
 navScroll(); addEventListener('scroll',navScroll,{passive:true});
 
 /* Magnetic buttons */
-if(!reduce) document.querySelectorAll('.mag').forEach(el=>{
+if(false) document.querySelectorAll('.mag').forEach(el=>{
   el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();
     el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`;});
   el.addEventListener('pointerleave',()=>el.style.transform='');
@@ -25,12 +25,12 @@ document.querySelectorAll('[data-tilt]').forEach(card=>{
   card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();
     const px=(e.clientX-r.left)/r.width, py=(e.clientY-r.top)/r.height;
     card.style.setProperty('--mx',px*100+'%');card.style.setProperty('--my',py*100+'%');
-    if(!reduce) card.style.transform=`perspective(950px) rotateX(${(py-.5)*-4}deg) rotateY(${(px-.5)*5}deg)`;});
+    });
   card.addEventListener('pointerleave',()=>card.style.transform='');
 });
 
 /* Lenis */
-if(window.Lenis && !reduce){const lenis=window.lenis=new Lenis({lerp:.09});
+if(false){const lenis=window.lenis=new Lenis({lerp:.09});
   (function raf(t){lenis.raf(t);requestAnimationFrame(raf);})();
   if(window.ScrollTrigger) lenis.on('scroll',ScrollTrigger.update);}
 
@@ -340,9 +340,13 @@ addEventListener('load',()=>{
       else if(!near&&r.live){ r.live=false; r.armed=false; [r.a,r.b].forEach(v=>{ if(v&&!v.paused) v.pause(); }); }
     });
   };
-  rigs.forEach(r=>io.observe(r.a));
-  addEventListener('scroll',()=>{ if(!queued){ queued=true; setTimeout(check,60); } },{passive:true});
-  check();
+  const boot=()=>{
+    rigs.forEach(r=>io.observe(r.a));
+    addEventListener('scroll',()=>{ if(!queued){ queued=true; setTimeout(check,60); } },{passive:true});
+    check();
+  };
+  /* Let the page paint and become usable first; the footage starts a moment later */
+  if(document.readyState==='complete') setTimeout(boot,700); else addEventListener('load',()=>setTimeout(boot,700),{once:true});
 })();
 
 /* The signature cascade: one click, and the five things the clinic never has to do */
@@ -460,4 +464,12 @@ addEventListener('load',()=>{
 
   (function loop(){ rx+=(mx-rx)*0.18; ry+=(my-ry)*0.18;
     ring.style.transform='translate('+rx+'px,'+ry+'px) translate(-50%,-50%)'; requestAnimationFrame(loop); })();
+})();
+
+
+/* Pause decorative CSS animations in sections that are scrolled out of view */
+(()=>{
+  if(!('IntersectionObserver' in window)) return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('is-off',!e.isIntersecting)),{rootMargin:'200px 0px'});
+  document.querySelectorAll('body > section, body > header').forEach(s=>io.observe(s));
 })();
