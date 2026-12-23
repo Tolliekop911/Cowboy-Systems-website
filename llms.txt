@@ -1,0 +1,82 @@
+# Cowboy Systems
+
+> Cowboy Systems is an EHR and practice management system for outpatient physical therapy clinics in the United States. Notes, schedule, billing, a phone agent and patient and therapist apps share one login. Made by Cowboy Systems, LLC and used every day in the company's own physical therapy and yoga clinic.
+
+- Starter: $249 a month for up to 2 providers
+- Growth: $449 a month for up to 5 providers
+- Enterprise: priced to the group
+- Billing done for the clinic: 4% of collections, on top of the plan
+- Contact: info@cowboy-systems.com, (234) 279-2085
+
+## Product
+
+- [Physical Therapy EHR Features, in Full](https://www.cowboy-systems.com/features): Everything Cowboy Systems does for a physical therapy clinic: notes, schedule, billing, phone agent, faxes, apps, remote monitoring, payments and security.
+- [Physical Therapy EHR Pricing](https://www.cowboy-systems.com/pricing): Physical therapy EHR pricing with nothing hidden: $249 a month for up to 2 providers, $449 for up to 5. Billing done for you is 4% of collections, optional.
+- [Physical Therapy Documentation Software](https://www.cowboy-systems.com/documentation): Physical therapy notes, evaluations and progress reports. AI drafts from the visit and the chart, the therapist checks and signs. About six minutes an eval.
+- [Physical Therapy Billing Software](https://www.cowboy-systems.com/billing): Physical therapy billing built from the signed note: claims checked before they go, payments posted, denials and appeals in one place. Or let us do it for 4%.
+- [Physical Therapy Scheduling Software](https://www.cowboy-systems.com/scheduling): Physical therapy scheduling for every therapist, room and class. Text reminders patients answer YES or NO, whole plans of care booked at once and a waitlist.
+- [AI Receptionist for Physical Therapy](https://www.cowboy-systems.com/si-agent): An AI phone agent for physical therapy clinics. It answers day and night, says it is automated, books into your live schedule and takes messages. From $49.
+- [Physical Therapy Apps for Patients and PTs](https://www.cowboy-systems.com/apps): iPhone and Android apps for physical therapy clinics. Patients follow a 3D home program, book, message and pay. Therapists open charts and sign notes.
+- [RTM Software for Physical Therapy](https://www.cowboy-systems.com/rtm): Remote therapeutic monitoring for physical therapy: check-ins between visits, alerts for patients in trouble, and days and minutes counted for each RTM code.
+- [Physical Therapy Marketing Software](https://www.cowboy-systems.com/marketing): Bring past physical therapy patients back: review requests, recalls, email and text campaigns, aimed with your own patient list and counted in booked visits.
+- [Physical Therapy Websites with Booking](https://www.cowboy-systems.com/websites): A website designed for your physical therapy clinic, with online booking that goes straight into your schedule. $599, one time, with no monthly website bill.
+- [EHR Add-ons and What Each One Costs](https://www.cowboy-systems.com/addons): Every Cowboy Systems add-on with its price on the page: a clinic website, branded phone apps, extra AI notes, intake call packs, marketing and more providers.
+
+## Comparisons
+
+- [Compare Physical Therapy EHRs](https://www.cowboy-systems.com/compare): Compare physical therapy EHRs on price, AI notes, billing and apps: Cowboy Systems, WebPT, Prompt, Raintree, Net Health, SPRY, Jane and SimplePractice.
+- [WebPT Alternative for PT Clinics](https://www.cowboy-systems.com/compare-webpt): Cowboy Systems and WebPT side by side: one flat price for the clinic or a price for each provider, plus notes, billing, apps and phone agent. Sources linked.
+- [Prompt EMR Alternative for PT Clinics](https://www.cowboy-systems.com/compare-prompt): Cowboy Systems and Prompt side by side for physical therapy clinics: price, AI notes, billing, patient apps and phone agent, with sources you can check.
+- [Empower EMR Alternative for PT Clinics](https://www.cowboy-systems.com/compare-empower-emr): Cowboy Systems and Empower EMR side by side for physical therapy clinics: price, notes, billing, apps and phone agent, with links to each company's own page.
+
+## Guides
+
+- [AI SOAP Notes for Physical Therapists](https://www.cowboy-systems.com/blog-ai-soap-notes): How AI-drafted SOAP notes work in a physical therapy clinic: what the software writes, what the therapist still has to check, and where the time is saved.
+- [HIPAA Checklist for PT Clinics](https://www.cowboy-systems.com/blog-hipaa-checklist): A practical HIPAA checklist for small physical therapy clinics: risk assessment, staff access, vendor agreements, devices, texting and what to write down.
+- [How to Reduce No-Shows in a PT Clinic](https://www.cowboy-systems.com/blog-no-shows): Why patients miss physical therapy visits and what a clinic can do about it: reminder timing, two-way texts, waitlists and a clear policy, step by step.
+- [PT Billing Codes for 2026, Explained](https://www.cowboy-systems.com/blog-pt-billing): The CPT codes physical therapy clinics bill most in 2026, how timed units and the 8-minute rule work, and the mistakes that get PT claims denied.
+
+## Company and trust
+
+- [Physical Therapy Software Built by PTs](https://www.cowboy-systems.com/about): Cowboy Systems is the EHR made by people who run a physical therapy and yoga clinic, and used there every day. See who builds it and what we stand for.
+- [Book a Demo or Contact Us](https://www.cowboy-systems.com/contact): Talk to Cowboy Systems about your physical therapy clinic. Book a 20-minute demo, email info@cowboy-systems.com or send a message. Reply in one business day.
+- [Meet Us in Philadelphia, February 2027](https://www.cowboy-systems.com/philly): Meet Cowboy Systems in Philadelphia in February 2027. Watch a physical therapy evaluation go from exam to a signed, coded note, and save your 20 minutes.
+- [HIPAA-Compliant PT Software and Security](https://www.cowboy-systems.com/hipaa-compliance): How Cowboy Systems protects patient data for physical therapy clinics: encryption, staff access rules, audit logs and a signed business associate agreement.
+- [Business Associate Agreement (BAA)](https://www.cowboy-systems.com/baa): The business associate agreement Cowboy Systems signs with every clinic on a paid plan: how patient data is used, protected, reported on and returned.
+- [Privacy Policy](https://www.cowboy-systems.com/privacy-policy): What Cowboy Systems collects on this website and in its software, why, who it is shared with, how long it is kept, and how to ask for it to be removed.
+- [Terms of Service](https://www.cowboy-systems.com/terms-of-service): The terms for using Cowboy Systems: accounts, plans and payment, text messages, acceptable use, patient data, ending your plan and how disputes are handled.
+
+## Common questions
+
+### What does Cowboy Systems replace?
+
+The separate systems a physical therapy clinic usually pays for: the chart, the schedule, reminders, billing and claims, home exercise programs, the patient app, faxes and the phone agent. They share one login and one record.
+
+### Can I bring my patients from WebPT, Prompt or Jane?
+
+Yes. The Migration Center reads exports from WebPT, Jane, Prompt, Raintree, Net Health, SimplePractice, TheraOffice, Practice Perfect, SPRY and plain spreadsheets. Every row is checked before anything is saved, and an import can be undone in one click.
+
+### Does the AI write the note for my therapist?
+
+It drafts from the visit and the chart. Your therapist reads it, changes it and signs it. Text that came from AI has to be marked as read before the note can be signed.
+
+### How long does a note take?
+
+Timed in our own clinic: about six minutes for a full initial evaluation and about five for a re-evaluation. Ask us to do one live in the demo, on a case you choose.
+
+### Are there real iPhone and Android apps?
+
+Yes, two of them. Patients book, message, pay and follow their home program. Therapists see the day, open charts, write and sign notes, and text patients from the clinic's number.
+
+### Do you support remote therapeutic monitoring?
+
+Yes. The patient app collects the daily check-ins, the clinic sees who is at risk and which codes the days and minutes support, and the claim is drafted for you to review. See how it works and what it pays.
+
+### Is it HIPAA compliant?
+
+Every paid plan includes a signed business associate agreement. Patient data is encrypted, access is limited by role, and every access is recorded in a log you can check yourself. Read the statement.
+
+### Is there a contract?
+
+A 3-month minimum, billed monthly. Or pay for 12 months and save 15%.
+
