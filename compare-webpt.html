@@ -1,143 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Cowboy Systems vs WebPT &mdash; honest comparison</title>
-<meta name="description" content="Cowboy Systems vs WebPT: an honest, factual comparison. Cowboy Systems is an all-in-one, AI-native EHR for physical therapy clinics with native mobile apps, a 24/7 AI phone receptionist, AI documentation and built-in billing."/>
-<meta property="og:type" content="website"/>
-<meta property="og:title" content="Cowboy Systems vs WebPT"/>
-<meta property="og:description" content="Cowboy Systems vs WebPT: an honest, factual comparison. Cowboy Systems is an all-in-one, AI-native EHR for physical therapy clinics with native mobile apps, a 24/7 AI phone receptionist, AI documentation and built-in billing."/>
-<meta property="og:url" content="https://www.cowboy-systems.com/compare-webpt"/>
-<meta property="og:image" content="https://www.cowboy-systems.com/assets/christmas-og.png?v=1"/>
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5"/>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "FAQPage",
- "mainEntity": [
-  {
-   "@type": "Question",
-   "name": "Is Cowboy Systems a good WebPT alternative?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Yes. Cowboy Systems is an AI-native alternative to WebPT: it adds a 24/7 AI phone receptionist that books patients, native iPhone and Android apps for patients and providers, AI documentation that completes a full initial evaluation in about 6 minutes, and built-in billing, marketing and a website builder, all in one login."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Can I move my data from WebPT to Cowboy Systems?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Yes. Onboarding includes a guided migration that reads exports from common PT systems, brings patients, appointments and documents across, checks every row before saving, and lets you undo any import in one click."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "How much does Cowboy Systems cost?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Pricing is public: $249 a month for up to 2 providers, $449 a month for up to 5 with unlimited SI notes, and custom Enterprise pricing. Optional full-service billing is 4% of collections on top of the plan."
-   }
-  }
- ]
-}
-</script>
-<style>
-:root{--paper:#FAF8F4;--ink:#15202E;--ink2:#44505f;--navy:#0E1A2B;--teal:#1F6F73;--teal-d:#17585b;--brass:#C4A574;--line:#e7e1d6;--wash:#f1f5f4;--disp:'Fraunces',Georgia,serif;--body:'Inter',system-ui,sans-serif}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.6}
-a{color:var(--teal-d)}
-.wrap{max-width:900px;margin:0 auto;padding:0 22px}
-header.nav{position:sticky;top:0;z-index:40;background:rgba(250,248,244,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 22px}
-.brand{font-family:var(--disp);font-weight:700;font-size:19px;color:var(--navy);text-decoration:none}
-.brand small{color:var(--teal-d);font-weight:600}
-.nav-in .r{display:flex;gap:18px;align-items:center;font-size:14px}
-.nav-in .r a{color:var(--ink2);text-decoration:none}
-.cta{background:var(--navy);color:#fff!important;padding:9px 16px;border-radius:999px;font-weight:600}
-.hero{padding:56px 0 30px}
-.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-d);font-weight:700}
-h1{font-family:var(--disp);font-weight:600;font-size:clamp(30px,5vw,48px);letter-spacing:-1px;line-height:1.03;margin:12px 0 0;color:var(--navy)}
-.lead{font-size:19px;color:var(--ink2);margin:18px 0 0;max-width:64ch}
-.lead strong{color:var(--ink)}
-h2{font-family:var(--disp);font-weight:600;font-size:26px;color:var(--navy);margin:44px 0 10px}
-p{margin:12px 0}
-.sec{padding:8px 0}
-.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:18px 0}
-table{border-collapse:collapse;width:100%;min-width:620px;font-size:14.5px}
-th,td{text-align:left;padding:13px 16px;border-bottom:1px solid #efede7;vertical-align:top}
-th{background:var(--navy);color:var(--paper);font-weight:600;font-size:13px}
-td:first-child{font-weight:600;color:var(--ink)}
-td.cs{background:var(--wash)}
-tr:last-child td{border-bottom:0}
-.disc{font-size:13px;color:#6a7684;margin-top:10px}
-.faq{margin-top:30px}
-.faq details{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0;background:#fff}
-.faq summary{font-weight:600;cursor:pointer;color:var(--navy)}
-.faq p{color:var(--ink2);font-size:15px}
-.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin:28px 0}
-.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;padding:13px 22px;border-radius:10px;text-decoration:none}
-.btn-p{background:var(--teal);color:#fff}
-.btn-o{background:#fff;color:var(--navy);border:1px solid var(--line)}
-footer{margin-top:50px;border-top:1px solid var(--line);padding:26px 0;color:#6a7684;font-size:13px}
-footer a{color:#6a7684}
-</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cowboy Systems and WebPT, compared</title>
+<meta name="description" content="Cowboy Systems vs WebPT: an honest, factual comparison. Cowboy Systems is an all-in-one, AI-native EHR for physical therapy clinics with native mobile apps, a 24/7 AI phone receptionist, AI documentation and built-in billing.">
+<link rel="canonical" href="https://www.cowboy-systems.com/compare-webpt">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Cowboy Systems"><meta property="og:title" content="Cowboy Systems and WebPT, compared"><meta property="og:description" content="Cowboy Systems vs WebPT: an honest, factual comparison. Cowboy Systems is an all-in-one, AI-native EHR for physical therapy clinics with native mobile apps, a 24/7 AI phone receptionist, AI documentation and built-in billing."><meta property="og:url" content="https://www.cowboy-systems.com/compare-webpt"><meta property="og:image" content="https://www.cowboy-systems.com/assets/denim-og.png?v=1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=9"><link rel="alternate icon" href="/favicon.ico?v=9" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=9">
+<link rel="preconnect" href="https://api.fontshare.com"><link rel="preconnect" href="https://cdn.fontshare.com" crossorigin><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=tanker@400&f[]=supreme@400,500,700,800&display=swap">
+<link rel="stylesheet" href="/css/pages.css?v=fbc87205">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Cowboy Systems a good WebPT alternative?","acceptedAnswer":{"@type":"Answer","text":"Yes. Cowboy Systems is an AI-native alternative to WebPT: it adds a 24/7 AI phone receptionist that books patients, native iPhone and Android apps for patients and providers, AI documentation that completes a full initial evaluation in about 6 minutes, and built-in billing, marketing, all in one login."}},{"@type":"Question","name":"Can I move my data from WebPT to Cowboy Systems?","acceptedAnswer":{"@type":"Answer","text":"Yes. Onboarding includes a guided migration that reads exports from common PT systems, brings patients, appointments and documents across, checks every row before saving, and lets you undo any import in one click."}},{"@type":"Question","name":"How much does Cowboy Systems cost?","acceptedAnswer":{"@type":"Answer","text":"Pricing is public: $249 a month for up to 2 providers, $449 a month for up to 5 with unlimited AI notes, and custom Enterprise pricing. Optional full-service billing is 4% of collections on top of the plan."}}]}</script>
 </head>
 <body>
-<header class="nav"><div class="nav-in">
-  <a class="brand" href="/">Cowboy <small>Systems</small></a>
-  <div class="r"><a href="/features">Features</a><a href="/compare">Compare</a><a href="/pricing">Pricing</a><a class="cta" href="/#demo">Book a Demo</a></div>
-</div></header>
-
-<div class="wrap">
-  <section class="hero">
-    <span class="eyebrow">Comparison</span>
-    <h1>Cowboy Systems vs WebPT</h1>
-    <p class="lead"><strong>Cowboy Systems is an all-in-one, AI-native EHR and practice-management platform for physical therapy and allied health clinics.</strong> Providers complete a full initial evaluation in about 6 minutes, and claims go out clean the first time. Here is how Cowboy Systems compares with WebPT.</p>
-    <div class="cta-row"><a class="btn btn-p" href="/#demo">Book a demo</a><a class="btn btn-o" href="/pricing">See public pricing</a></div>
-  </section>
-
-  <section class="sec">
-    <h2>What WebPT is</h2>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><a class="logo" href="/" aria-label="Cowboy Systems, home">Cowboy <small>Systems</small></a>
+<button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav id="menu" aria-label="Main"><details><summary>Product</summary><div class="drop"><a href="/documentation">Notes<span>Evaluations, daily notes, plans of care</span></a><a href="/scheduling">Schedule<span>The day, reminders, the waitlist</span></a><a href="/billing">Billing<span>Claims, payments, denials</span></a><a href="/si-agent">Phone agent<span>Answers, books, takes messages</span></a><a href="/apps">Phone apps<span>One for patients, one for therapists</span></a><a href="/rtm">Remote monitoring<span>Between visits, and paid for</span></a><a href="/marketing">Marketing<span>Reviews, recalls, campaigns</span></a><a href="/websites">Websites<span>Your site, booking into your schedule</span></a><a href="/features">Everything it does</a></div></details>
+<a href="/compare">Compare</a><a href="/pricing">Prices</a><a href="/apps">Apps</a><a href="/about">About</a><a href="https://ehr.cowboy-systems.com">Log in</a><a class="btn" href="https://ehr.cowboy-systems.com/?demo=1&src=website">Book a demo</a></nav></header>
+<main id="main">
+<section class="open" data-f="blue"><div class="open-in"><h1>Next to WebPT.</h1><p class="lead">An honest comparison. Where we could not confirm something about WebPT, it says so, and you should check their site.</p><div class="go"><a class="btn" href="https://ehr.cowboy-systems.com/?demo=1&src=website">Book a demo</a><a href="/pricing">See prices</a></div></div><img class="art" src="/assets/people/massage-table-1400.webp" srcset="/assets/people/massage-table-720.webp 720w, /assets/people/massage-table-1400.webp 1400w" sizes="(max-width:1000px) 100vw, 46vw" alt="" fetchpriority="high"></section><section data-f="white" class="read"><div class="prose" style="max-width:1000px;margin-left:0"><h2>What WebPT is</h2>
     <p>WebPT is a long-established, widely used documentation and EHR platform for physical therapy clinics, with billing, scheduling and other capabilities offered across its product line and partner integrations.</p>
     <h2>What Cowboy Systems does differently</h2>
-    <p>Cowboy Systems is a newer, AI-native platform. Where WebPT grew by adding products and integrations over many years, Cowboy Systems was built this decade as a single system: AI documentation that completes a full initial evaluation in about 6 minutes, a 24/7 AI phone receptionist that books patients, native iPhone and Android apps for patients and providers, and billing, scheduling, marketing and a website builder all in one login.</p>
-  </section>
-
-  <section class="sec">
+    <p>Cowboy Systems is a newer, AI-native platform. Where WebPT grew by adding products and integrations over many years, Cowboy Systems was built this decade as a single system: AI documentation that completes a full initial evaluation in about 6 minutes, a 24/7 AI phone receptionist that books patients, native iPhone and Android apps for patients and providers, and billing, scheduling, marketing all in one login.</p>
     <h2>Side by side</h2>
-    <div class="tablewrap"><table>
+    <div class="scroll" tabindex="0" role="region" aria-label="Next to WebPT, side by side"><table class="cmp">
       <thead><tr><th>Capability</th><th>Cowboy Systems</th><th>WebPT</th></tr></thead>
       <tbody>
-      <tr><td>All-in-one in one login (EHR, billing, scheduling, patient &amp; provider apps, marketing, website, phone agent)</td><td class="cs">Yes &mdash; all included in one platform and one login</td><td>Core EHR with billing, scheduling and add-ons across its product line; some capabilities via integrations (verify current offering)</td></tr>
-      <tr><td>AI clinical documentation &mdash; full initial evaluation in about 6 minutes</td><td class="cs">Yes &mdash; the SI agent drafts the note; the therapist reviews and signs</td><td>Documentation tools; AI assistance has been expanding (verify current AI note features)</td></tr>
-      <tr><td>24/7 AI phone receptionist that answers calls and books patients</td><td class="cs">Yes &mdash; a built-in AI phone agent books patients around the clock</td><td>No native 24/7 AI phone agent (verify)</td></tr>
-      <tr><td>Native iPhone and Android apps for both patients and providers</td><td class="cs">Yes &mdash; native apps for patients and providers</td><td>Mobile and app access varies by product and plan (verify native app coverage)</td></tr>
-      <tr><td>Built-in marketing and patient reactivation</td><td class="cs">Yes &mdash; reviews, recalls and win-back built in</td><td>Marketing and reactivation available via add-ons/partners (verify)</td></tr>
-      <tr><td>Public pricing (no sales call to see it)</td><td class="cs">Yes &mdash; from $249/mo for up to 2 providers, listed on the site</td><td>Pricing typically via sales quote</td></tr>
-      <tr><td>Architecture built this decade (AI-native)</td><td class="cs">Yes &mdash; designed around AI from the start</td><td>Established platform, expanded over many years</td></tr>
+      <tr><td>All-in-one in one login (EHR, billing, scheduling, patient &amp; provider apps, marketing, phone agent)</td><td>Yes, all included in one platform and one login</td><td>Core EHR with billing, scheduling and add-ons across its product line; some capabilities via integrations (verify current offering)</td></tr>
+      <tr><td>AI clinical documentation, full initial evaluation in about 6 minutes</td><td>Yes, the AI agent drafts the note; the therapist reviews and signs</td><td>Documentation tools; AI assistance has been expanding (verify current AI note features)</td></tr>
+      <tr><td>24/7 AI phone receptionist that answers calls and books patients</td><td>Yes, a built-in AI phone agent books patients around the clock</td><td>No native 24/7 AI phone agent (verify)</td></tr>
+      <tr><td>Native iPhone and Android apps for both patients and providers</td><td>Yes, native apps for patients and providers</td><td>Mobile and app access varies by product and plan (verify native app coverage)</td></tr>
+      <tr><td>Built-in marketing and patient reactivation</td><td>Yes, reviews, recalls and win-back built in</td><td>Marketing and reactivation available via add-ons/partners (verify)</td></tr>
+      <tr><td>Public pricing (no sales call to see it)</td><td>Yes, from $249/mo for up to 2 providers, listed on the site</td><td>Pricing typically via sales quote</td></tr>
+      <tr><td>Architecture built this decade (AI-native)</td><td>Yes, designed around AI from the start</td><td>Established platform, expanded over many years</td></tr>
       </tbody>
     </table></div>
-    <p class="disc">Comparison compiled in 2026 from public information and reflects how Cowboy Systems is built. WebPT is a product of its respective company; its features and plans change over time &mdash; confirm current details on WebPT's own site.</p>
-  </section>
-
-  <section class="faq">
+    <p>Comparison compiled in 2026 from public information and reflects how Cowboy Systems is built. WebPT is a product of its respective company; its features and plans change over time, confirm current details on WebPT's own site.</p>
     <h2>Questions</h2>
-    <details open><summary>Is Cowboy Systems a good WebPT alternative?</summary><p>Yes. Cowboy Systems is an AI-native alternative to WebPT: it adds a 24/7 AI phone receptionist that books patients, native iPhone and Android apps for patients and providers, AI documentation that completes a full initial evaluation in about 6 minutes, and built-in billing, marketing and a website builder, all in one login.</p></details>
+    <details open><summary>Is Cowboy Systems a good WebPT alternative?</summary><p>Yes. Cowboy Systems is an AI-native alternative to WebPT: it adds a 24/7 AI phone receptionist that books patients, native iPhone and Android apps for patients and providers, AI documentation that completes a full initial evaluation in about 6 minutes, and built-in billing, marketing, all in one login.</p></details>
     <details><summary>Can I move my data from WebPT to Cowboy Systems?</summary><p>Yes. Onboarding includes a guided migration that reads exports from common PT systems, brings patients, appointments and documents across, checks every row before saving, and lets you undo any import in one click.</p></details>
-    <details><summary>How much does Cowboy Systems cost?</summary><p>Pricing is public: $249 a month for up to 2 providers, $449 a month for up to 5 with unlimited SI notes, and custom Enterprise pricing. Optional full-service billing is 4% of collections on top of the plan.</p></details>
-  </section>
-</div>
-
-<footer><div class="wrap">
-  &copy; <span id="y"></span> Cowboy Systems &middot; <a href="/">Home</a> &middot; <a href="/compare">All comparisons</a> &middot; <a href="/pricing">Pricing</a>
-  <script>document.getElementById('y').textContent=new Date().getFullYear();</script>
-</div></footer>
-<script defer src="/js/christmas.js?v=9"></script>
-  <script defer src="/_vercel/insights/script.js"></script>
+    <details><summary>How much does Cowboy Systems cost?</summary><p>Pricing is public: $249 a month for up to 2 providers, $449 a month for up to 5 with unlimited AI notes, and custom Enterprise pricing. Optional full-service billing is 4% of collections on top of the plan.</p></details>
+</body>
+</html></div></section><section class="book" data-f="red" id="demo"><div class="book-in"><h2>Bring your hardest note.</h2><p class="lead">Twenty minutes on a screen share. Pick the evaluation you dread, and watch it go from exam to signed note to checked claim.</p><div class="go"><a class="btn" href="https://ehr.cowboy-systems.com/?demo=1&src=website">Pick a time</a><a href="/contact">Or write to us</a></div></div></section>
+</main>
+<footer data-f="night"><div class="cols"><div><a class="logo" href="/" aria-label="Cowboy Systems, home">Cowboy <small>Systems</small></a><p class="lead">Software for physical therapy clinics, built inside one.</p><div class="go"><a class="btn" href="https://ehr.cowboy-systems.com/?demo=1&src=website">Book a demo</a></div></div>
+<div><h2>Product</h2><a href="/documentation">Notes</a><a href="/scheduling">Schedule</a><a href="/billing">Billing</a><a href="/si-agent">Phone agent</a><a href="/apps">Phone apps</a><a href="/rtm">Remote monitoring</a><a href="/marketing">Marketing</a><a href="/websites">Websites</a><a href="/features">Everything it does</a></div>
+<div><h2>Deciding</h2><a href="/pricing">Prices</a><a href="/addons">Add-ons</a><a href="/compare">Compare</a><a href="/compare-webpt">Next to WebPT</a><a href="/compare-prompt">Next to Prompt</a><a href="/compare-empower-emr">Next to Empower EMR</a></div>
+<div><h2>Company</h2><a href="/about">About</a><a href="/philly">Philadelphia, February 2027</a><a href="/blog">Blog</a><a href="/contact">Contact</a><a href="mailto:info@cowboy-systems.com">info@cowboy-systems.com</a></div>
+<div><h2>Trust</h2><a href="/hipaa-compliance">HIPAA</a><a href="/baa">Business associate agreement</a><a href="/privacy-policy">Privacy</a><a href="/terms-of-service">Terms</a><a href="https://ehr.cowboy-systems.com">Log in</a></div></div>
+<div class="fine"><span>© 2026 Cowboy Systems, LLC</span><span>Every patient on this site is made up. Every screen is the real product.</span></div></footer>
+<script type="module" src="/js/pages.js?v=fbc87205"></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
