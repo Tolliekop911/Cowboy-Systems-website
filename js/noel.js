@@ -4,17 +4,31 @@ const D = document, el = (c, p, tag = "div") => { const e = D.createElement(tag)
 export function dress(hero, { calm, save }) {
   const g = el("garland", hero); for (const n of [0, 1, 2, 3]) el(n ? "lit l" + n : "fir", g);
   const s = el("santa", hero), c = el("", s, "canvas"); el("bank", hero); D.documentElement.classList.add("dressed");
-  santa(hero, c, { calm: calm || save, small: innerWidth < 821 });
+  santa(hero, c, { calm: calm || save });
 }
 
-async function santa(hero, c, { calm, small }) {
-  const N = 17, at = (i) => `/assets/noel/santa${small ? "-s" : ""}/${String(i).padStart(3, "0")}.webp`, first = await img(at(8)), g = c.getContext("2d"); c.width = first.naturalWidth; c.height = first.naturalHeight; g.drawImage(first, 0, 0); c.parentNode.classList.add("in"); if (calm) return;
-  const F = await Promise.all(Array.from({ length: N }, (_, i) => (i === 8 ? first : img(at(i))))); let on = false, raf = 0, was = -1;
-  // he waves a few times, rests, then waves again
-  const loop = (t) => { raf = 0; const s = (t / 1000) % 7.5, k = Math.min(1, s / .5) * Math.min(1, Math.max(0, (5.2 - s) / .9)), p = 8 + 7.99 * k * Math.sin(s * 5.1), i = Math.floor(p), f = p - i, id = Math.round(p * 24);
-    if (id !== was) { was = id; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, c.width, c.height); g.globalAlpha = 1 - f; g.drawImage(F[i], 0, 0); g.globalCompositeOperation = "lighter"; g.globalAlpha = f; g.drawImage(F[Math.min(N - 1, i + 1)], 0, 0); g.globalAlpha = 1; }
-    c.style.transform = `rotate(${(Math.sin(t / 1900) * .55 + k * Math.sin(s * 5.1 + .6) * .35).toFixed(3)}deg) scale(1,${(1 + Math.sin(t / 1150) * .0035).toFixed(4)})`; if (on) raf = requestAnimationFrame(loop); };
-  new IntersectionObserver((l) => { on = l[0].isIntersecting; if (on && !raf) raf = requestAnimationFrame(loop); }).observe(hero);
+// Santa lives behind the snowbank: he pops up, waves, turns, walks along it, waves again, ducks, and comes up somewhere else.
+// One sheet holds every pose: 17 of the wave, 13 of the turn, 9 waving while facing left, 9 facing right.
+async function santa(hero, c, { calm }) {
+  const pic = await img("/assets/noel/santa.webp"), W = pic.naturalWidth / 8, H = pic.naturalHeight / 6, g = c.getContext("2d"), box = c.parentNode; c.width = W; c.height = H;
+  const put = (n, a) => { g.globalAlpha = a; g.drawImage(pic, (n % 8) * W, Math.floor(n / 8) * H, W, H, 0, 0, W, H); }, pose = (at, N, p) => { p = Math.max(0, Math.min(N - 1, p)); const k = Math.floor(p), f = p - k; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, W, H); put(at + k, 1 - f); if (f > .004) { g.globalCompositeOperation = "lighter"; put(at + k + 1, f); } };
+  const WAVE = 0, TURN = 17, LEFT = 30, RIGHT = 39, FRONT = 4.96, ez = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, spring = (x) => (x >= 1 ? 1 : 1 - Math.exp(-5.5 * x) * Math.cos(8.5 * x));
+  const set = (x, up, tilt, hop) => { box.style.transform = `translate3d(${(x * (hero.clientWidth - box.clientWidth)).toFixed(1)}px,${((1 - up) * 118 - hop).toFixed(2)}%,0) rotate(${tilt.toFixed(2)}deg)`; };
+  pose(WAVE, 17, 8); set(.06, 1, 0, 0); box.classList.add("in"); if (calm) return;
+  // each trip: where he comes up, where he walks to
+  const trips = innerWidth < 821 ? [[.04, .52], [.96, .44], [.3, .9], [.7, .1]] : [[.03, .3], [.97, .68], [.36, .04], [.62, .95]], WAVES = 2.7; let trip = 0, t0 = 0, on = false, raf = 0, last = 0, t = 0;
+  const loop = (now) => { raf = 0; t += Math.min(50, now - (last || now)) / 1000; last = now; const [a, b] = trips[trip % 4], right = b > a, go = 1.4 + Math.abs(b - a) * hero.clientWidth / (hero.clientWidth < 821 ? 62 : 105); let s = t - t0;
+    const waveFront = (q) => pose(WAVE, 17, 8 + 7.9 * Math.min(1, q / .4, (WAVES - q) / .4) * Math.sin(q * 7.5)), turnTo = (q) => pose(TURN, 13, FRONT + ((right ? 0 : 12) - FRONT) * ez(q));
+    if (s < .9) { pose(WAVE, 17, 8); set(a, spring(s / .9), 0, 0); }
+    else if ((s -= .9) < WAVES) { waveFront(s); set(a, 1, Math.sin(s * 3.75) * 2.2, 0); }
+    else if ((s -= WAVES) < .55) { turnTo(s / .55); set(a, 1, 0, Math.sin(s / .55 * Math.PI) * 4); }
+    else if ((s -= .55) < go) { const e = Math.min(1, s / .5, (go - s) / .5), k = ez(s / go) * .35 + s / go * .65, st = s * 5.6; pose(right ? RIGHT : LEFT, 9, 4 + 3.9 * Math.sin(s * 4.2) * e); set(a + (b - a) * k, 1, (Math.sin(st) * 3.6 + (right ? 2.5 : -2.5)) * e, Math.abs(Math.sin(st)) * 7 * e); }
+    else if ((s -= go) < .55) { turnTo(1 - s / .55); set(b, 1, 0, Math.sin(s / .55 * Math.PI) * 4); }
+    else if ((s -= .55) < WAVES) { waveFront(s); set(b, 1, Math.sin(s * 3.75) * 2.2, 0); }
+    else if ((s -= WAVES) < .6) { pose(WAVE, 17, 8); set(b, 1 - ez(s / .6), 0, Math.sin(Math.min(1, s / .25) * Math.PI) * 6); }
+    else if (s > 1.5) { trip++; t0 = t; }
+    if (on) raf = requestAnimationFrame(loop); };
+  new IntersectionObserver((l) => { on = l[0].isIntersecting; if (on && !raf) { last = 0; raf = requestAnimationFrame(loop); } }).observe(hero);
 }
 
 // Falling snow. Each flake is one of eight grown crystals or clumps, tumbling, at its own depth and focus.
@@ -28,6 +42,6 @@ precision highp float;uniform sampler2D m;in float vA,vB,vF,vR;out vec4 o;void m
   const A = [], B = []; for (let i = 0; i < count; i++) { A.push(Math.random(), Math.random(), i / count, 0); B.push(Math.random(), Math.random(), Math.random(), Math.random()); } [A, B].forEach((x, i) => { gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(x), gl.STATIC_DRAW); gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 0, 0); });
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, pic); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAX_LEVEL, 5); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   const u = (n) => gl.getUniformLocation(P, n), U = { res: u("res"), t: u("t"), dpr: u("dpr"), sc: u("sc"), gust: u("gust") }; let on = false, raf = 0, W = 0, H = 0, vx = 0, gx = 0, sc = 0, mx = null; addEventListener("pointermove", (e) => { if (mx !== null) vx += Math.max(-60, Math.min(60, e.clientX - mx)) * .05; mx = e.clientX; }, { passive: true });
-  const loop = (t) => { raf = 0; const d = Math.min(devicePixelRatio || 1, 2); if (W !== c.clientWidth || H !== c.clientHeight) { W = c.clientWidth; H = c.clientHeight; c.width = W * d; c.height = H * d; gl.viewport(0, 0, c.width, c.height); } vx *= .955; gx += vx; sc += speed(); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(U.res, W, H); gl.uniform1f(U.t, t / 1000 + 90); gl.uniform1f(U.dpr, d); gl.uniform1f(U.sc, sc); gl.uniform2f(U.gust, gx, 0); gl.drawArrays(gl.POINTS, 0, count); if (on) raf = requestAnimationFrame(loop); };
+  const loop = (t) => { raf = 0; if (D.documentElement.classList.contains("lite")) { gl.clear(gl.COLOR_BUFFER_BIT); return; } const d = Math.min(devicePixelRatio || 1, 1.5); if (W !== c.clientWidth || H !== c.clientHeight) { W = c.clientWidth; H = c.clientHeight; c.width = W * d; c.height = H * d; gl.viewport(0, 0, c.width, c.height); } vx *= .955; gx += vx; sc += speed(); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(U.res, W, H); gl.uniform1f(U.t, t / 1000 + 90); gl.uniform1f(U.dpr, d); gl.uniform1f(U.sc, sc); gl.uniform2f(U.gust, gx, 0); gl.drawArrays(gl.POINTS, 0, count); if (on) raf = requestAnimationFrame(loop); };
   new IntersectionObserver((l) => { on = l[0].isIntersecting; if (on && !raf) raf = requestAnimationFrame(loop); }).observe(host); c.classList.add("in");
 }
